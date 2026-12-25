@@ -1,0 +1,79 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@implements IDisposable
+
+<div class="site-bg @(IsReaderPage ? "blurred" : "")"></div>
+
+<header class="site-header">
+    <button class="ambient-btn" @onclick="ToggleAmbient">
+        <img src="designDetails/soundIco.webp"/>
+    </button>
+    <a href="">
+        <img src="designDetails/comicName.webp" alt="Персональный АД" class="site-logo"/>
+    </a>
+</header>
+
+<main class="site-content">
+    @Body
+</main>
+
+<img src="designDetails/separator.webp" class="wire-divider" alt="разделитель" />
+
+<footer>
+    
+    <details>
+        <summary>Credits</summary>
+        <ul>
+            <li>
+                On Dead Air.wav by ChristmasKrumble666
+                License: Creative Commons 0
+            </li>
+        </ul>
+    </details>
+
+    <a href="https://boosty.to/k1db0" target="_blank" class="token-btn">
+        <span>ПОДДЕРЖАТЬ<br />АВТОРА</span>
+        <img src="designDetails/token.webp"/>
+    </a>
+    <div class="social-links">
+        <a href="https://t.me/k1db0" target="_blank">
+            <svg id="Icon/Social/Telegram" viewBox="0 0 248 248" xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none"><path fill="#2AABEE" d="M0 0h248v248H0z"/><path fill="#fff" d="M129.362 93.057q-16.659 6.93-66.588 28.682-8.107 3.225-8.494 6.308c-.436 3.475 3.916 4.844 9.842 6.707l.12.038q1.155.361 2.377.756c5.83 1.895 13.672 4.113 17.749 4.201q5.547.12 12.382-4.574 46.65-31.491 48.162-31.833c.711-.162 1.696-.365 2.364.228.668.594.602 1.718.531 2.019-.431 1.838-17.512 17.718-26.351 25.936l-.074.068c-2.717 2.526-4.64 4.315-5.037 4.726-.894.93-1.807 1.81-2.684 2.655-5.415 5.221-9.477 9.136.226 15.53 4.649 3.064 8.373 5.6 12.085 8.128l.031.02c4.064 2.768 8.119 5.53 13.365 8.968 1.336.876 2.613 1.787 3.856 2.673 4.731 3.372 8.981 6.402 14.232 5.919 3.051-.281 6.202-3.149 7.803-11.706 3.782-20.221 11.218-64.035 12.936-82.09.15-1.582-.039-3.606-.191-4.495-.152-.888-.47-2.155-1.625-3.092-1.368-1.11-3.48-1.344-4.424-1.328-4.295.076-10.884 2.367-42.593 15.556"/></svg>
+            <img src="designDetails/emptyToken.webp"/>
+        </a>
+        <a href="https://www.tiktok.com/@@_k1db0_?is_from_webapp=1&sender_device=pc" target="_blank">
+            <svg id="Icon/Social/TikTok" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none"><path fill="#000" d="M0 0h32v32H0z"/><path fill="#FF004F" d="M20.268 13.22a7.86 7.86 0 0 0 4.581 1.465V11.4q-.486 0-.962-.1v2.586a7.86 7.86 0 0 1-4.582-1.466v6.707a6.076 6.076 0 0 1-6.077 6.074 6.05 6.05 0 0 1-3.383-1.027A6.06 6.06 0 0 0 14.19 26a6.076 6.076 0 0 0 6.078-6.074zm1.187-3.316a4.58 4.58 0 0 1-1.187-2.681V6.8h-.912a4.6 4.6 0 0 0 2.099 3.104m-9.487 11.694a2.78 2.78 0 0 1 3.056-4.33v-3.36a6 6 0 0 0-.962-.055v2.615a2.78 2.78 0 0 0-2.094 5.13"/><path fill="#fff" d="M19.305 12.42a7.86 7.86 0 0 0 4.582 1.465v-2.587a4.6 4.6 0 0 1-2.432-1.394 4.6 4.6 0 0 1-2.1-3.104H16.96v13.125a2.78 2.78 0 0 1-4.993 1.673 2.778 2.778 0 0 1 2.095-5.13v-2.615a6.076 6.076 0 0 0-4.217 10.32 6.05 6.05 0 0 0 3.383 1.027 6.076 6.076 0 0 0 6.077-6.074z"/><path fill="#00F2EA" d="M23.887 11.298v-.7a4.6 4.6 0 0 1-2.432-.694 4.6 4.6 0 0 0 2.432 1.394M19.356 6.8a5 5 0 0 1-.05-.377V6h-3.308v13.126a2.78 2.78 0 0 1-4.03 2.472 2.78 2.78 0 0 0 4.993-1.673V6.8zm-5.294 7.053v-.745a6.076 6.076 0 0 0-4.217 11.064 6.076 6.076 0 0 1 4.217-10.32"/></svg>
+            <img src="designDetails/emptyToken.webp"/>
+        </a>
+        <a href="https://pin.it/3pLjBd3xg" target="_blank">
+            <svg id="Icon/Social/Pinterest" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none"><path fill="#E60023" d="M0 0h32v32H0z"/><path fill="#fff" d="M16.354 5.933c5.55 0 9.864 3.955 9.864 9.24 0 5.515-3.477 9.953-8.303 9.953-1.621 0-3.145-.843-3.667-1.838 0 0-.803 3.055-.997 3.804-.361 1.39-1.336 3.131-1.988 4.194s-1.094-.382-1.094-.382-.266-3.212.056-4.594c.29-1.25 1.876-7.954 1.876-7.954-.007-.012-.479-.967-.479-2.375 0-2.224 1.29-3.886 2.896-3.886 1.364 0 2.024 1.025 2.024 2.254 0 1.372-.874 3.426-1.325 5.328-.377 1.592.798 2.89 2.369 2.89 2.844 0 5.03-2.998 5.03-7.327-.001-3.83-2.753-6.508-6.683-6.509-4.553 0-7.225 3.415-7.225 6.944 0 1.375.53 2.85 1.19 3.651.131.159.15.297.112.46-.122.504-.391 1.59-.445 1.814-.07.292-.232.354-.535.213-1.998-.93-3.248-3.851-3.248-6.198 0-5.047 3.667-9.682 10.572-9.682"/></svg>
+            <img src="designDetails/emptyToken.webp"/>
+        </a>
+    </div>
+</footer>
+
+@code {
+    private bool IsReaderPage => Nav.Uri.Contains("/read", StringComparison.OrdinalIgnoreCase);
+    private bool isAmbientPlaying = false;
+
+    private async Task ToggleAmbient()
+    {
+        isAmbientPlaying = !isAmbientPlaying;
+        await JS.InvokeVoidAsync("toggleAmbient", "comicSounds/ambientAll.mp3");
+    }
+    
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+    }
+}

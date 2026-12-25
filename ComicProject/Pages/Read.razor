@@ -1,0 +1,47 @@
+@page "/read/{PageNumber:int}"
+@using ComicProject.Models
+@using ComicProject.Components
+@if (CurrentPage != null)
+    
+{
+    <div class="reader-stage">
+        <div class="comicSheet flip-anim" @key="PageNumber">
+            <img src="@CurrentPage.ImagePath" />
+
+            @foreach (var zone in CurrentPage.SoundZones)
+            {
+            <ComicPanel Zone="zone" />
+                }
+
+        </div>
+    </div>
+    
+    
+    <div class="reader-nav">
+        @if (PageNumber > 0)
+        {
+            <a href="read/@(PageNumber - 1)"> <img class="arrow-bt-prev" src="designDetails/arrow.webp" alt="Назад"/></a>
+        }
+        
+        <div class="number-and-chapter">
+            <p>Страница № @PageNumber</p>
+            <p>Глава № @CurrentPage.Chapter </p>
+        </div>
+        
+        @if (PageNumber < ComicData.Pages.Count - 1)
+        {
+            <a href="read/@(PageNumber + 1)"> <img class="arrow-bt-next" src="designDetails/arrow.webp" alt="Далее"/></a>
+        }
+    </div>
+}
+    
+
+
+
+
+
+@code {
+    [Parameter]
+    public int PageNumber { get; set; }
+    private ComicPage? CurrentPage => ComicData.Pages.FirstOrDefault(p => p.PageNumber == PageNumber);
+}

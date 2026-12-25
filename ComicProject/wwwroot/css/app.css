@@ -1,0 +1,230 @@
+@media (hover: none), (pointer: coarse){
+    #custom-cursor { display: none !important; }
+    html, body, * { cursor: auto !important; }
+}
+
+.font-plex {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+body{
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+.token-btn{
+    flex-shrink: 0; 
+    justify-content: center;
+    position: relative; 
+    display: inline-flex; 
+    align-items: center;
+    width: 310px; 
+    height: 90px;
+    text-decoration: none;
+}
+
+.token-btn img{
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain;
+}
+
+.token-btn span{
+    font-family: "IBM Plex Mono", monospace;
+    position: absolute;
+    left: 35%;
+    right: 8%;
+    font-weight: bold;
+    text-align: center;
+    color: #1a1a1a;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+
+.social-links{
+    gap: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.social-links a{
+    position: relative; 
+    display: inline-flex; 
+    justify-content: center; 
+    align-items: center; 
+    width: 65px; 
+    height: 65px;
+}
+
+.social-links img{
+    width: 100%; 
+    height: 100%;
+}
+
+.social-links svg{
+    border-radius: 50%;
+    position: absolute;
+    width: 26px; 
+    height: 26px;
+    pointer-events: none;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center; 
+    gap: 20px; 
+    max-width: 100%; 
+    margin: 0 auto;
+    padding: 35px 5% 50px;
+    box-sizing: border-box;
+    background-color: #0d0d0f;
+    color: #d6cfc7;
+}
+
+footer details, footer, footer .social-links { 
+    flex: 1; 
+}
+
+.wire-divider{
+    width: 100%; 
+    display: block; 
+    margin-top: 40px;
+}
+
+.sound-zone{
+    position: absolute;
+}
+
+.sound-ico{
+    position: absolute;
+    border-radius: 50%;
+    width: 34px; height: 34px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.ambient-btn{
+    position: fixed; top: 20px; right: 25px; z-index: 100;
+    width: 45px; height: 45px; padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.ambient-btn img{
+    width: 100%; height: 100%;
+}
+
+.reader-stage{perspective: 1500px;}
+
+@keyframes pageFlipNext{
+    0% { transform: rotateY(25deg)rotateZ(-1.5deg) scale(0.98); opacity: 0.85; box-shadow: 25px 15px 40px rgba(0, 0, 0, 0.9); filter: brightness(0.65);}
+    100% { transform: rotateY(0deg) rotateZ(0deg) scale(1); opacity: 1;filter: brightness(1);}
+}
+
+.flip-anim { transform-origin: left center; animation: pageFlipNext 1s cubic-bezier(0.22, 1, 0.36, 1);}
+
+.comicSheet{
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.comicSheet img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.reader-nav{
+    font-family: "IBM Plex Mono", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.arrow-bt-next{
+    width: 65px;
+    height: auto;
+}
+
+.arrow-bt-prev{
+    width: 65px;
+    height: auto;
+    transform: scaleX(-1);
+}
+
+.number-and-chapter{
+    color: antiquewhite;
+    text-align: center;
+    margin: 4px 0;
+}
+
+.site-bg {
+    position: fixed;
+    top: -20px; left: -20px; right: -20px; bottom: -20px;
+    z-index: -1;
+    background-image: url('../designDetails/background.webp');
+    background-size: cover;
+    background-position: center top;
+    transition: filter 0.5s ease;
+}
+
+.site-content{
+    min-height: 75vh;
+}
+
+.site-bg.blurred{
+    filter: blur(8px) brightness(0.75);
+}
+
+.site-header{
+    display: flex;
+    justify-content: center;
+    padding: 25px 15px 15px;
+} 
+
+.site-logo{
+    max-width: 360px;
+    width: 85vw;
+    height: auto;
+}
+
+html, body, * {
+    cursor: none !important;
+}
+
+#custom-cursor{
+    position: fixed;
+    top: 0; left: 0;
+    width: 32px;height: 32px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#custom-cursor img{
+    max-width: 100%; height: 100%;
+}
+
+#custom-cursor.pulse-active img {
+    animation: eyePulse 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes eyePulse {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 2px rgba(255, 50, 120, 0.6)) brightness(1);
+    }
+    100% {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 10px rgba(255, 50, 120, 1)) brightness(1.3);
+    }
+}

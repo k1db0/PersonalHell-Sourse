@@ -1,0 +1,16 @@
+@using ComicProject.Models
+@inject IJSRuntime JS
+
+<div style="top: @(Zone.Top)%; left: @(Zone.Left)%; width: @(Zone.Width)%; height: @(Zone.Height)%;">
+    <img src="designDetails/soundIco.webp" @onclick="PlaySound" class="sound-ico sound-zone" style="top: @(Zone.IconTop)%; left: @(Zone.IconLeft)%"/>
+</div>
+
+@code{
+    [Parameter] public SoundZone Zone { get; set; } = new();
+
+    private async Task PlaySound()
+    {
+        await JS.InvokeVoidAsync("playComicSound", Zone.SoundPath);
+    }
+
+}
